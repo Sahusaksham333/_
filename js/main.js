@@ -383,6 +383,62 @@
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in-view'));
       }
 
+      /* 9. Inexa Animated Trailing Cursor Circle (Desktop Only) */
+      (function initCustomCursor() {
+        const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (isCoarse || reduced) return;
+
+        const ring = document.getElementById('inexaCursorRing');
+        const dot = document.getElementById('inexaCursorDot');
+        if (!ring || !dot) return;
+
+        let mouseX = -100;
+        let mouseY = -100;
+        let ringX = -100;
+        let ringY = -100;
+        let rafId = null;
+        let active = false;
+
+        function animateCursor() {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+          ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+          rafId = requestAnimationFrame(animateCursor);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!active) {
+            active = true;
+            ringX = mouseX;
+            ringY = mouseY;
+            dot.classList.add('visible');
+            ring.classList.add('visible');
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(animateCursor);
+          }
+          const interactive = e.target && e.target.closest('a, button, .inexa-card, .gh-repo-card, .hero-circle-orbit, input, textarea');
+          ring.classList.toggle('is-hover', Boolean(interactive));
+          dot.classList.toggle('is-hover', Boolean(interactive));
+        }, { passive: true });
+
+        document.addEventListener('mousedown', () => ring.classList.add('is-pressed'));
+        document.addEventListener('mouseup', () => ring.classList.remove('is-pressed'));
+        document.addEventListener('mouseleave', () => {
+          dot.classList.remove('visible');
+          ring.classList.remove('visible');
+        });
+        document.addEventListener('mouseenter', () => {
+          if (active) {
+            dot.classList.add('visible');
+            ring.classList.add('visible');
+          }
+        });
+      })();
+
       /* Initial Render */
       renderExpertise('all');
       renderProjects('all');

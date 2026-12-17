@@ -354,45 +354,173 @@
       color: var(--inexa-accent-text);
     }
 
-    .hero-portrait-card {
+    /* Animated Circular Hero Portrait (Inexa Signature) */
+    .hero-circle-stage {
       position: relative;
-      max-width: 400px;
+      width: 100%;
+      max-width: 390px;
       margin-left: auto;
-      background: var(--inexa-card);
-      border: 1px solid var(--inexa-border-strong);
-      border-radius: var(--inexa-radius-lg);
-      padding: 12px;
-      box-shadow: var(--inexa-shadow);
-      transition: var(--inexa-transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0 8px;
+    }
+
+    .hero-circle-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      transform: translate(-50%, -56%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(128, 84, 255, 0.24) 0%, rgba(128, 84, 255, 0.06) 48%, transparent 72%);
+      filter: blur(18px);
+      animation: pulseGlow 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero-circle-orbit {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      display: grid;
+      place-items: center;
+      animation: heroFloat 5.5s ease-in-out infinite;
+    }
+
+    .orbit-ring-outer {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(128, 84, 255, 0.42);
+      animation: spinSlow 26s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-ring-outer::before,
+    .orbit-ring-outer::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: var(--inexa-primary);
+      box-shadow: 0 0 14px rgba(128, 84, 255, 0.65);
+    }
+
+    .orbit-ring-outer::before {
+      width: 11px;
+      height: 11px;
+      top: 14%;
+      left: 10%;
+    }
+
+    .orbit-ring-outer::after {
+      width: 8px;
+      height: 8px;
+      bottom: 16%;
+      right: 11%;
+      opacity: 0.75;
+    }
+
+    .orbit-ring-gradient {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 5px;
+      background: conic-gradient(from 0deg, #8054ff, rgba(128, 84, 255, 0.14), #a180ff, rgba(128, 84, 255, 0.08), #8054ff);
+      animation: spinReverse 14s linear infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
     .hero-portrait-inner {
       position: relative;
-      border-radius: 20px;
+      width: 296px;
+      height: 296px;
+      border-radius: 50%;
       overflow: hidden;
-      aspect-ratio: 4 / 5;
-      background: var(--inexa-secondary);
+      background: var(--inexa-card);
+      border: 6px solid var(--inexa-card);
+      box-shadow: var(--inexa-shadow-hover);
+      z-index: 2;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .hero-circle-orbit:hover .hero-portrait-inner {
+      transform: scale(1.03);
     }
 
     .hero-portrait-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 16%;
       display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-circle-orbit:hover .hero-portrait-inner img {
+      transform: scale(1.05);
     }
 
     .hero-portrait-badge {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: var(--inexa-secondary);
-      border: 1px solid var(--inexa-border);
-      display: flex;
+      position: relative;
+      z-index: 3;
+      margin-top: -22px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border-strong);
+      box-shadow: var(--inexa-shadow);
+      display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      transition: var(--inexa-transition), transform 0.25s ease;
     }
+
+    .hero-portrait-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--inexa-primary-border);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.72; transform: translate(-50%, -56%) scale(0.96); }
+      50% { opacity: 1; transform: translate(-50%, -56%) scale(1.06); }
+    }
+
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-anim {
+      opacity: 0;
+      animation: fadeUpIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-anim-1 { animation-delay: 0.06s; }
+    .hero-anim-2 { animation-delay: 0.14s; }
+    .hero-anim-3 { animation-delay: 0.22s; }
+    .hero-anim-4 { animation-delay: 0.30s; }
+    .hero-anim-5 { animation-delay: 0.38s; }
+    .hero-anim-6 { animation-delay: 0.46s; }
 
     .hero-portrait-name {
       font-weight: 700;
@@ -848,9 +976,79 @@
       transform: translateY(0);
     }
 
+    /* Inexa Built-in Animated Cursor Circle (Desktop Fine Pointer Only) */
+    .inexa-cursor-dot,
+    .inexa-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 9999;
+      opacity: 0;
+      will-change: transform, width, height, opacity;
+      transition: opacity 0.25s ease, width 0.25s cubic-bezier(0.22, 1, 0.36, 1), height 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .inexa-cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--inexa-primary);
+      margin-left: -4px;
+      margin-top: -4px;
+    }
+
+    .inexa-cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(128, 84, 255, 0.62);
+      background: rgba(128, 84, 255, 0.04);
+      margin-left: -19px;
+      margin-top: -19px;
+    }
+
+    .inexa-cursor-dot.visible,
+    .inexa-cursor-ring.visible {
+      opacity: 1;
+    }
+
+    .inexa-cursor-ring.is-hover {
+      width: 58px;
+      height: 58px;
+      margin-left: -29px;
+      margin-top: -29px;
+      background: rgba(128, 84, 255, 0.14);
+      border-color: var(--inexa-primary);
+    }
+
+    .inexa-cursor-dot.is-hover {
+      opacity: 0.45;
+    }
+
+    .inexa-cursor-ring.is-pressed {
+      width: 30px;
+      height: 30px;
+      margin-left: -15px;
+      margin-top: -15px;
+      background: rgba(128, 84, 255, 0.24);
+    }
+
+    @media (pointer: coarse), (hover: none) {
+      .inexa-cursor-dot,
+      .inexa-cursor-ring {
+        display: none !important;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .inexa-marquee-track { animation: none; }
+      .inexa-marquee-track,
+      .hero-circle-orbit,
+      .hero-circle-glow,
+      .orbit-ring-outer,
+      .orbit-ring-gradient,
+      .hero-anim { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .inexa-cursor-dot, .inexa-cursor-ring { display: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
       * { transition-duration: 0.01ms !important; }
     }
@@ -934,8 +1132,16 @@
         display: inline-flex;
       }
 
-      .hero-portrait-card {
-        margin: 28px auto 0;
+      .hero-circle-stage {
+        margin: 26px auto 0;
+      }
+      .hero-circle-orbit {
+        width: 268px;
+        height: 268px;
+      }
+      .hero-portrait-inner {
+        width: 248px;
+        height: 248px;
       }
 
       .inexa-hero {

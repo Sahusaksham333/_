@@ -99,22 +99,22 @@
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-7">
-            <div class="hero-eyebrow">
+            <div class="hero-eyebrow hero-anim hero-anim-1">
               <span class="hero-dot"></span>
               <span>Open to Relevant Internships &amp; Entry-Level Opportunities</span>
             </div>
-            <div class="hero-identity">Saksham Sahu &mdash; AI Engineer | Data Scientist | Agentic AI Developer</div>
-            <h1 class="hero-headline">
+            <div class="hero-identity hero-anim hero-anim-2">Saksham Sahu &mdash; AI Engineer | Data Scientist | Agentic AI Developer</div>
+            <h1 class="hero-headline hero-anim hero-anim-3">
               Engineering <span>Intelligent Systems.</span> Building the Future with AI.
             </h1>
-            <p class="hero-desc">
+            <p class="hero-desc hero-anim hero-anim-4">
               I build intelligent applications, agentic workflows and data-driven systems using Machine Learning, LLMs, RAG and modern software engineering.
             </p>
-            <div class="hero-meta-strip">
+            <div class="hero-meta-strip hero-anim hero-anim-5">
               <span class="hero-meta-item"><i data-lucide="map-pin"></i> Based in India</span>
               <span class="hero-meta-item"><i data-lucide="graduation-cap"></i> B.Tech Mathematics &amp; Computing, MITS Gwalior</span>
             </div>
-            <div class="d-flex flex-wrap gap-3">
+            <div class="d-flex flex-wrap gap-3 hero-anim hero-anim-6">
               <a href="#projects" class="btn-inexa-primary">
                 <span>Explore My Projects</span>
                 <i data-lucide="arrow-up-right" style="width:17px;height:17px;"></i>
@@ -131,12 +131,17 @@
           </div>
 
           <div class="col-lg-5">
-            <div class="hero-portrait-card">
-              <div class="hero-portrait-inner">
-                <img
-                  src="assets/images/saksham-portrait.jpg"
-                  alt="Authentic portrait photograph of Saksham Sahu"
-                />
+            <div class="hero-circle-stage hero-anim hero-anim-3">
+              <div class="hero-circle-glow" aria-hidden="true"></div>
+              <div class="hero-circle-orbit">
+                <div class="orbit-ring-outer" aria-hidden="true"></div>
+                <div class="orbit-ring-gradient" aria-hidden="true"></div>
+                <div class="hero-portrait-inner">
+                  <img
+                    src="assets/images/saksham-portrait.jpg"
+                    alt="Authentic portrait photograph of Saksham Sahu"
+                  />
+                </div>
               </div>
               <div class="hero-portrait-badge">
                 <div>
@@ -501,6 +506,10 @@
 
   <!-- TOAST -->
   <div class="inexa-toast" id="inexaToast" role="status" aria-live="polite"></div>
+
+  <!-- INEXA ANIMATED CURSOR CIRCLE -->
+  <div class="inexa-cursor-ring" id="inexaCursorRing" aria-hidden="true"></div>
+  <div class="inexa-cursor-dot" id="inexaCursorDot" aria-hidden="true"></div>
 
   <!-- CENTRAL PORTFOLIO DATA CONFIGURATION -->
   <script src="js/portfolio-data.js"></script>
