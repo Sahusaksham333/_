@@ -1,171 +1,492 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saksham Sahu | Data Scientist & AI Engineer</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saksham Sahu — AI Engineer | Data Scientist | Agentic AI Developer</title>
+  <meta name="description" content="Personal portfolio of Saksham Sahu — B.Tech Mathematics and Computing at MITS Gwalior. AI Engineer, Data Scientist, and Agentic AI Developer building Machine Learning, LLM, RAG, and Data Quality systems." />
+  <meta name="author" content="Saksham Sahu" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Saksham Sahu — AI Engineer | Data Scientist | Agentic AI Developer" />
+  <meta property="og:description" content="Engineering Intelligent Systems. Building the Future with AI. Explore Titan Data Refinery, Placement Intelligence AI, and RiseAhead." />
+  <meta property="og:url" content="https://sahusaksham333.github.io/_/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='18' y='2' width='22.6' height='22.6' rx='5' transform='rotate(45 18 2)' fill='%238054ff'/%3E%3Cpath d='M12.5 18L18 12.5M15.5 21L21 15.5M18.5 24L24 18.5' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Saksham Sahu",
+    "jobTitle": "AI Engineer, Data Scientist & Agentic AI Developer",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Madhav Institute of Technology and Science (MITS), Gwalior"
+    },
+    "url": "https://sahusaksham333.github.io/_/",
+    "sameAs": [
+      "https://github.com/Sahusaksham333",
+      "https://linkedin.com/in/sakshamsahu333",
+      "https://riseahead333.in"
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/inexa-theme.css" />
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">SAKSHAM SAHU<span class="registered">&reg;</span></div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#portfolio">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a href="#contact" class="btn-primary">Contact Me</a>
-    </nav>
+  <!-- HEADER / NAVBAR -->
+  <header class="inexa-header">
+    <div class="container">
+      <div class="inexa-nav-wrap">
+        <a href="#home" class="inexa-brand" aria-label="Saksham Sahu Home">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+            <rect x="18" y="2" width="22.6" height="22.6" rx="5" transform="rotate(45 18 2)" fill="#8054ff"/>
+            <path d="M12.5 18L18 12.5M15.5 21L21 15.5M18.5 24L24 18.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span>Saksham.</span>
+        </a>
 
-    <header id="home" class="hero-section">
-        <div class="hero-content">
-            <div class="status-badge"><span class="dot"></span> AVAILABLE FOR WORK</div>
-            <h1 class="glitch" data-text="SAKSHAM SAHU">SAKSHAM <br><span class="highlight">SAHU</span></h1>
-            <h2>Data Scientist & <span class="highlight">AI Engineer</span></h2>
-            <div class="hero-description glass-panel">
-                <p>Mathematics & Computing undergraduate (MITS Gwalior) with applied ML project experience and hands-on Agentic AI development background, seeking to contribute analytical and engineering skills.</p>
-            </div>
-            <div class="hero-cta">
-                <a href="#portfolio" class="btn-primary">View My Work &rarr;</a>
-                <a href="https://drive.google.com/drive/folders/1nkpAx5j-llVEqMAoWWoDHjwC5_ZSQfsW?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fas fa-download"></i> Download Resume</a>
-            </div>
-        </div>
-        <div class="hero-image-container">
-            <div class="glass-frame" style="overflow: hidden; padding: 0;">
-                <img src="https://raw.githubusercontent.com/Sahusaksham333/sakshamsahu.github.io/main/New%20Saksham.jpg" alt="Saksham Sahu Profile" style="width: 100%; height: 100%; object-fit: cover; border-radius: 24px;">
-            </div>
-        </div>
-    </header>
+        <nav aria-label="Primary Navigation">
+          <ul class="inexa-nav-list" id="desktopNavList">
+            <li><a href="#home" class="inexa-nav-link active">Home</a></li>
+            <li><a href="#about" class="inexa-nav-link">About</a></li>
+            <li><a href="#expertise" class="inexa-nav-link">Expertise</a></li>
+            <li><a href="#projects" class="inexa-nav-link">Projects</a></li>
+            <li><a href="#resume" class="inexa-nav-link">Resume</a></li>
+            <li><a href="#interests" class="inexa-nav-link">Interests</a></li>
+            <li><a href="#github" class="inexa-nav-link">GitHub</a></li>
+            <li><a href="#contact" class="inexa-nav-link">Contact</a></li>
+          </ul>
+        </nav>
 
-    <section id="about" class="about-section">
-        <div class="section-header text-center">
-            <div class="badge">ABOUT ME</div>
-            <h2>Discover My Data <br><span class="highlight">Journey</span></h2>
+        <div class="inexa-nav-actions">
+          <div class="inexa-theme-toggle" role="group" aria-label="Light and Dark Mode Switch">
+            <button type="button" class="inexa-theme-btn active" id="btnLightTheme" aria-label="Activate Light Mode" title="Light Mode">
+              <i data-lucide="sun"></i>
+            </button>
+            <button type="button" class="inexa-theme-btn" id="btnDarkTheme" aria-label="Activate Dark Mode" title="Dark Mode">
+              <i data-lucide="moon"></i>
+            </button>
+          </div>
+          <a href="#contact" class="btn-inexa-primary btn-inexa-sm inexa-desktop-cta">Let's Connect</a>
+          <button type="button" class="inexa-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
         </div>
-        <div class="about-grid">
-            <div class="about-text glass-panel">
-                <h3>Experience & Leadership</h3>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="node"></div>
-                        <div class="content">
-                            <h5>Junior Agentic AI Developer</h5>
-                            <p>SmaranAI.in &bull; Nov 2025 - Jan 2026</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="node"></div>
-                        <div class="content">
-                            <h5>Executive & Technical Lead</h5>
-                            <p>Startup Cell & Soft Civil Club, MITS &bull; 2024 - Present</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <h3 class="mt-4">Education</h3>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="node"></div>
-                        <div class="content">
-                            <h5>B.Tech in Mathematics & Computing (CGPA: 6.99)</h5>
-                            <p>MITS, Gwalior &bull; 2023 - Present</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="node"></div>
-                        <div class="content">
-                            <h5>Higher Secondary (PCM) (76.4%)</h5>
-                            <p>Arpana Convent Higher Secondary School, Indore &bull; 2022</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="node"></div>
-                        <div class="content">
-                            <h5>Secondary Education (80.67%)</h5>
-                            <p>Children's Academy, Indore</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <h3 class="mt-4">Certifications</h3>
-                <ul style="list-style-type: none; padding-left: 0; color: var(--text-muted);">
-                    <li style="margin-bottom: 0.5rem;"><i class="fas fa-certificate" style="color: var(--neon-green); margin-right: 10px;"></i>5-Day Generative AI Intensive Applied Accelerated Artificial Intelligence</li>
-                </ul>
+      </div>
+    </div>
+
+    <div class="inexa-mobile-menu" id="mobileMenu">
+      <div class="container">
+        <a href="#home" class="inexa-mobile-link">Home</a>
+        <a href="#about" class="inexa-mobile-link">About</a>
+        <a href="#expertise" class="inexa-mobile-link">Technical Expertise</a>
+        <a href="#projects" class="inexa-mobile-link">Featured Projects</a>
+        <a href="#resume" class="inexa-mobile-link">Education &amp; Experience</a>
+        <a href="#interests" class="inexa-mobile-link">Research Interests</a>
+        <a href="#github" class="inexa-mobile-link">GitHub Activity</a>
+        <a href="#contact" class="inexa-mobile-link">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO / INTRODUCTION (INEXA INDEX-3) -->
+    <section id="home" class="inexa-hero">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-7">
+            <div class="hero-eyebrow">
+              <span class="hero-dot"></span>
+              <span>Open to Relevant Internships &amp; Entry-Level Opportunities</span>
             </div>
-            
-            <div class="skills-container glass-panel">
-                <h3>Technical Proficiencies</h3>
-                <div class="skill">
-                    <div class="skill-info"><span>Python, C++, C, SQL, R</span><span>90%</span></div>
-                    <div class="progress-bar"><div class="progress" style="width: 90%;"></div></div>
-                </div>
-                <div class="skill">
-                    <div class="skill-info"><span>Machine Learning, Deep Learning, NLP</span><span>85%</span></div>
-                    <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
-                </div>
-                <div class="skill">
-                    <div class="skill-info"><span>TensorFlow, PyTorch, Scikit-learn</span><span>88%</span></div>
-                    <div class="progress-bar"><div class="progress" style="width: 88%;"></div></div>
-                </div>
-                <div class="skill">
-                    <div class="skill-info"><span>Pandas, NumPy</span><span>92%</span></div>
-                    <div class="progress-bar"><div class="progress" style="width: 92%;"></div></div>
-                </div>
-                <div class="skill">
-                    <div class="skill-info"><span>Git, Docker, Kubernetes</span><span>75%</span></div>
-                    <div class="progress-bar"><div class="progress" style="width: 75%;"></div></div>
-                </div>
-                <div class="skill">
-                    <div class="skill-info"><span>Data Structures and Algorithms</span><span>85%</span></div>
-                    <div class="progress-bar"><div class="progress" style="width: 85%;"></div></div>
-                </div>
+            <div class="hero-identity">Saksham Sahu &mdash; AI Engineer | Data Scientist | Agentic AI Developer</div>
+            <h1 class="hero-headline">
+              Engineering <span>Intelligent Systems.</span> Building the Future with AI.
+            </h1>
+            <p class="hero-desc">
+              I build intelligent applications, agentic workflows and data-driven systems using Machine Learning, LLMs, RAG and modern software engineering.
+            </p>
+            <div class="hero-meta-strip">
+              <span class="hero-meta-item"><i data-lucide="map-pin"></i> Based in India</span>
+              <span class="hero-meta-item"><i data-lucide="graduation-cap"></i> B.Tech Mathematics &amp; Computing, MITS Gwalior</span>
             </div>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#projects" class="btn-inexa-primary">
+                <span>Explore My Projects</span>
+                <i data-lucide="arrow-up-right" style="width:17px;height:17px;"></i>
+              </a>
+              <a href="#contact" class="btn-inexa-outline">
+                <span>Let's Connect</span>
+                <i data-lucide="mail" style="width:16px;height:16px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-portrait-card">
+              <div class="hero-portrait-inner">
+                <img
+                  src="assets/images/saksham-portrait.jpg"
+                  alt="Authentic portrait photograph of Saksham Sahu"
+                />
+              </div>
+              <div class="hero-portrait-badge">
+                <div>
+                  <div class="hero-portrait-name">Saksham Sahu</div>
+                  <div class="hero-portrait-sub">MITS Gwalior &middot; Indore, India</div>
+                </div>
+                <span class="hero-portrait-pill">AI &amp; ML</span>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section id="portfolio" class="services-section">
-        <div class="section-header text-center">
-            <div class="badge">PROJECTS</div>
-            <h2>Featured <span class="highlight">Developments</span></h2>
+    <!-- INEXA MARQUEE BAND -->
+    <div class="inexa-marquee" aria-hidden="true">
+      <div class="inexa-marquee-track">
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Agentic AI Systems</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> LangGraph &amp; LangChain</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Retrieval-Augmented Generation</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Data Quality Engineering</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> FastAPI &amp; PostgreSQL</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Qdrant &amp; Local Ollama LLMs</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Agentic AI Systems</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> LangGraph &amp; LangChain</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Retrieval-Augmented Generation</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Data Quality Engineering</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> FastAPI &amp; PostgreSQL</span>
+        <span class="inexa-marquee-item"><span class="inexa-marquee-dot">&#10022;</span> Qdrant &amp; Local Ollama LLMs</span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ABOUT ME -->
+    <section id="about" class="inexa-section">
+      <div class="container">
+        <div class="section-head-wrap reveal">
+          <div class="section-watermark" aria-hidden="true">ABOUT ME</div>
+          <div class="section-kicker">01 / Introduction</div>
+          <h2 class="section-title">Grounded in Mathematics, <span>Driven by AI Engineering</span></h2>
         </div>
-        <div class="services-grid">
-            <div class="service-card glass-panel">
-                <div class="icon-box"><i class="fas fa-solar-panel"></i></div>
-                <h3>Solar Power Plant Data Analysis</h3>
-                <p>Developed a Python-based data pipeline to analyze solar plant performance. Identified efficiency patterns using statistical and weather-based insights, and visualized trends to support data-driven decision-making.</p>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-7 reveal">
+            <div class="inexa-card">
+              <h3 class="h4 mb-3">Academic Background &amp; Engineering Philosophy</h3>
+              <p class="mb-3">
+                I am pursuing a <strong>B.Tech in Mathematics and Computing</strong> at <strong>Madhav Institute of Technology and Science (MITS), Gwalior, India</strong>. My academic foundation combines mathematical reasoning, algorithms, and core computer science with practical software engineering.
+              </p>
+              <p class="mb-3">
+                My primary focus is designing intelligent systems that bridge data engineering, machine learning, large language models, retrieval-augmented generation (RAG), and autonomous AI agents. Rather than treating models in isolation, I care about reliable data validation, structured agent workflows, and clean backend architecture.
+              </p>
+              <p class="mb-0">
+                I am actively seeking internships and entry-level roles in <strong>AI Engineering, Data Science, and Agentic AI Development</strong> where I can contribute to practical, high-impact technical systems.
+              </p>
             </div>
-            <div class="service-card glass-panel">
-                <div class="icon-box"><i class="fas fa-robot"></i></div>
-                <h3>AI-Powered Chatbot</h3>
-                <p>Integrated Hugging Face APIs for real-time model inference. Designed an interactive chatbot system for dynamic responses and explored consistency and behavior of language model outputs.</p>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <div class="inexa-card d-flex flex-column justify-content-between gap-3">
+              <div>
+                <h3 class="h5 mb-3">Quick Profile</h3>
+                <div class="d-flex flex-column gap-3">
+                  <div class="d-flex justify-content-between border-bottom pb-2" style="border-color:var(--inexa-border) !important;">
+                    <span>Degree</span>
+                    <strong style="color:var(--inexa-heading);">B.Tech Math &amp; Computing</strong>
+                  </div>
+                  <div class="d-flex justify-content-between border-bottom pb-2" style="border-color:var(--inexa-border) !important;">
+                    <span>Institution</span>
+                    <strong style="color:var(--inexa-heading);">MITS, Gwalior</strong>
+                  </div>
+                  <div class="d-flex justify-content-between border-bottom pb-2" style="border-color:var(--inexa-border) !important;">
+                    <span>Location</span>
+                    <strong style="color:var(--inexa-heading);">Indore, MP, India</strong>
+                  </div>
+                  <div class="d-flex justify-content-between">
+                    <span>Focus Areas</span>
+                    <strong style="color:var(--inexa-accent-text);">Agentic AI · RAG · ML</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 pt-2">
+                <a href="https://github.com/Sahusaksham333" target="_blank" rel="noopener noreferrer" class="btn-inexa-outline btn-inexa-sm">GitHub</a>
+                <a href="https://riseahead333.in" target="_blank" rel="noopener noreferrer" class="btn-inexa-outline btn-inexa-sm">RiseAhead</a>
+                <a href="https://linkedin.com/in/sakshamsahu333" target="_blank" rel="noopener noreferrer" class="btn-inexa-outline btn-inexa-sm">LinkedIn</a>
+              </div>
             </div>
-            <div class="service-card glass-panel">
-                <div class="icon-box"><i class="fas fa-heartbeat"></i></div>
-                <h3>Multilingual Disease Prediction</h3>
-                <p>Built an NLP-based prototype system supporting multiple languages to enable localized disease prediction for improved accessibility, focusing on usability and generalization across diverse inputs.</p>
-            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <footer id="contact" class="footer-section">
-        <div class="footer-content text-center">
-            <div class="badge">HAVE PROJECT IN MIND?</div>
-            <h2>Let's Turn Your Ideas into <span class="highlight">Reality</span></h2>
-            <a href="mailto:sahusaksham333@gmail.com" class="email-link">&hookrightarrow; sahusaksham333@gmail.com</a>
-            <p class="mt-4" style="font-size: 1.2rem; color: var(--text-main);">📞 +91 8103803347</p>
-            <p style="color: var(--text-muted);">Indore, Madhya Pradesh, India</p>
-            <div class="social-links mt-4">
-                <a href="https://linkedin.com/in/sakshamsahu333" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://sahusaksham333.github.io/_/" target="_blank"><i class="fas fa-globe"></i></a>
-                <a href="mailto:sahusaksham333@gmail.com"><i class="fas fa-envelope"></i></a>
-            </div>
-            <p class="copyright">&copy; 2026 Saksham Sahu. Engineered with precision.</p>
+    <!-- SECTION 3: TECHNICAL EXPERTISE -->
+    <section id="expertise" class="inexa-section inexa-section-alt">
+      <div class="container">
+        <div class="section-head-wrap d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
+          <div class="section-watermark" aria-hidden="true">EXPERTISE</div>
+          <div>
+            <div class="section-kicker">02 / Technical Stack</div>
+            <h2 class="section-title">Technical <span>Expertise</span></h2>
+          </div>
+          <div class="d-flex flex-wrap gap-2" id="expertiseFilterBar">
+            <button type="button" class="inexa-filter-btn active" data-exp="all">All Categories</button>
+            <button type="button" class="inexa-filter-btn" data-exp="prog">Programming &amp; DS</button>
+            <button type="button" class="inexa-filter-btn" data-exp="ai">AI &amp; Agents</button>
+            <button type="button" class="inexa-filter-btn" data-exp="dq">Data Quality</button>
+            <button type="button" class="inexa-filter-btn" data-exp="infra">Dev &amp; Infra</button>
+          </div>
         </div>
-    </footer>
 
-    <script src="js/main.js"></script>
+        <div class="row g-4" id="expertiseGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FEATURED PROJECTS -->
+    <section id="projects" class="inexa-section">
+      <div class="container">
+        <div class="section-head-wrap d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
+          <div class="section-watermark" aria-hidden="true">PORTFOLIO</div>
+          <div>
+            <div class="section-kicker">03 / Selected Work</div>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+          </div>
+          <div class="d-flex flex-wrap gap-2" id="projectFilterBar" role="tablist" aria-label="Filter projects by domain">
+            <button type="button" class="inexa-filter-btn active" data-proj="all">All Projects</button>
+            <button type="button" class="inexa-filter-btn" data-proj="agentic">Agentic AI &amp; RAG</button>
+            <button type="button" class="inexa-filter-btn" data-proj="data">Data Quality</button>
+            <button type="button" class="inexa-filter-btn" data-proj="edtech">EdTech &amp; Full-Stack</button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATION AND EXPERIENCE -->
+    <section id="resume" class="inexa-section inexa-section-alt">
+      <div class="container">
+        <div class="section-head-wrap reveal">
+          <div class="section-watermark" aria-hidden="true">RESUME</div>
+          <div class="section-kicker">04 / Academic &amp; Practical Track</div>
+          <h2 class="section-title">Education &amp; <span>Experience</span></h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6 reveal">
+            <div class="inexa-card">
+              <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color:var(--inexa-border) !important;">
+                <div class="inexa-icon-box"><i data-lucide="graduation-cap" style="width:22px;height:22px;"></i></div>
+                <h3 class="h4 mb-0">Education</h3>
+              </div>
+              <div class="inexa-timeline" id="educationTimeline"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal">
+            <div class="inexa-card">
+              <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color:var(--inexa-border) !important;">
+                <div class="inexa-icon-box"><i data-lucide="briefcase" style="width:22px;height:22px;"></i></div>
+                <h3 class="h4 mb-0">Verified Experience &amp; Leadership</h3>
+              </div>
+              <div class="inexa-timeline" id="experienceTimeline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: RESEARCH AND TECHNICAL INTERESTS -->
+    <section id="interests" class="inexa-section">
+      <div class="container">
+        <div class="section-head-wrap reveal">
+          <div class="section-watermark" aria-hidden="true">INTERESTS</div>
+          <div class="section-kicker">05 / Exploration &amp; Focus</div>
+          <h2 class="section-title">Research &amp; Technical <span>Interests</span></h2>
+        </div>
+
+        <div class="row g-4" id="interestsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: GITHUB / DEVELOPMENT ACTIVITY -->
+    <section id="github" class="inexa-section inexa-section-alt">
+      <div class="container">
+        <div class="section-head-wrap d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
+          <div class="section-watermark" aria-hidden="true">GITHUB</div>
+          <div>
+            <div class="section-kicker">06 / Open Source &amp; Code</div>
+            <h2 class="section-title">GitHub &amp; Development <span>Activity</span></h2>
+          </div>
+          <a href="https://github.com/Sahusaksham333" target="_blank" rel="noopener noreferrer" class="btn-inexa-outline btn-inexa-sm">
+            <i data-lucide="github" style="width:16px;height:16px;"></i>
+            <span>@Sahusaksham333</span>
+          </a>
+        </div>
+
+        <div id="githubActivityContainer" class="reveal">
+          <div class="inexa-card text-center py-4">
+            <p class="mb-0">Loading public GitHub profile data for <strong>@Sahusaksham333</strong>...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: CONTACT -->
+    <section id="contact" class="inexa-section">
+      <div class="container">
+        <div class="section-head-wrap reveal">
+          <div class="section-watermark" aria-hidden="true">CONTACT</div>
+          <div class="section-kicker">07 / Start a Conversation</div>
+          <h2 class="section-title">Let's <span>Connect</span></h2>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5 reveal">
+            <div class="inexa-card">
+              <h3 class="h4 mb-2">Direct Links</h3>
+              <p class="mb-4">Reach out for AI Engineering, Data Science, or Agentic AI internships and collaborations.</p>
+
+              <div class="d-flex flex-column gap-3 mb-4">
+                <div class="d-flex align-items-center justify-content-between p-3 rounded-3" style="background:var(--inexa-secondary);border:1px solid var(--inexa-border);">
+                  <div class="d-flex align-items-center gap-2 text-truncate">
+                    <i data-lucide="mail" style="width:18px;height:18px;color:var(--inexa-accent-text);flex-shrink:0;"></i>
+                    <span id="contactEmailText" class="fw-semibold text-truncate" style="color:var(--inexa-heading);">sahusaksham333@gmail.com</span>
+                  </div>
+                  <button type="button" class="btn-inexa-outline btn-inexa-sm" id="copyEmailBtn">Copy</button>
+                </div>
+
+                <a href="https://github.com/Sahusaksham333" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-between p-3 rounded-3" style="background:var(--inexa-secondary);border:1px solid var(--inexa-border);">
+                  <span class="d-flex align-items-center gap-2 fw-semibold" style="color:var(--inexa-heading);">
+                    <i data-lucide="github" style="width:18px;height:18px;color:var(--inexa-accent-text);"></i>
+                    github.com/Sahusaksham333
+                  </span>
+                  <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+                </a>
+
+                <a href="https://riseahead333.in" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-between p-3 rounded-3" style="background:var(--inexa-secondary);border:1px solid var(--inexa-border);">
+                  <span class="d-flex align-items-center gap-2 fw-semibold" style="color:var(--inexa-heading);">
+                    <i data-lucide="globe" style="width:18px;height:18px;color:var(--inexa-accent-text);"></i>
+                    riseahead333.in
+                  </span>
+                  <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+                </a>
+
+                <a href="https://linkedin.com/in/sakshamsahu333" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center justify-content-between p-3 rounded-3" style="background:var(--inexa-secondary);border:1px solid var(--inexa-border);">
+                  <span class="d-flex align-items-center gap-2 fw-semibold" style="color:var(--inexa-heading);">
+                    <i data-lucide="linkedin" style="width:18px;height:18px;color:var(--inexa-accent-text);"></i>
+                    linkedin.com/in/sakshamsahu333
+                  </span>
+                  <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <div class="inexa-card">
+              <h3 class="h4 mb-2">Compose an Inquiry</h3>
+              <p class="mb-4">Static portfolio site — this form validates your message and prepares an email draft or clipboard copy without a backend server.</p>
+
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="inputName" class="form-label fw-semibold" style="color:var(--inexa-heading);">Name</label>
+                    <input type="text" id="inputName" class="inexa-input" placeholder="Your full name" required />
+                    <div class="field-error" id="errName">Please enter your name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="inputEmail" class="form-label fw-semibold" style="color:var(--inexa-heading);">Email</label>
+                    <input type="email" id="inputEmail" class="inexa-input" placeholder="you@company.com" required />
+                    <div class="field-error" id="errEmail">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="inputSubject" class="form-label fw-semibold" style="color:var(--inexa-heading);">Subject</label>
+                    <input type="text" id="inputSubject" class="inexa-input" placeholder="Internship / Project Collaboration" required />
+                    <div class="field-error" id="errSubject">Please enter a short subject.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="inputMessage" class="form-label fw-semibold" style="color:var(--inexa-heading);">Message</label>
+                    <textarea id="inputMessage" rows="4" class="inexa-input" placeholder="Share details about the opportunity or project..." required></textarea>
+                    <div class="field-error" id="errMessage">Please write a message (at least 10 characters).</div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn-inexa-primary w-100">
+                      <i data-lucide="check-circle-2" style="width:17px;height:17px;"></i>
+                      <span>Validate &amp; Prepare Message</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="form-notice" id="formNotice" role="status" aria-live="polite">
+                <p class="mb-3 fw-semibold" id="formNoticeText"></p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="mailto:sahusaksham333@gmail.com" id="openMailtoLink" class="btn-inexa-primary btn-inexa-sm">Open in Email Client</a>
+                  <button type="button" id="copyPreparedMsgBtn" class="btn-inexa-outline btn-inexa-sm">Copy Formatted Message</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INEXA FOOTER -->
+  <footer class="inexa-footer">
+    <div class="container text-center">
+      <a href="mailto:sahusaksham333@gmail.com" class="footer-big-email mb-3">sahusaksham333@gmail.com</a>
+      <div class="d-flex justify-content-center flex-wrap gap-4 mb-4 fw-semibold">
+        <a href="https://github.com/Sahusaksham333" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://riseahead333.in" target="_blank" rel="noopener noreferrer">RiseAhead</a>
+        <a href="https://linkedin.com/in/sakshamsahu333" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-4 border-top small" style="border-color:var(--inexa-border) !important;">
+        <span>&copy; 2026 Saksham Sahu. Built on the Inexa v2.0.0 Design System (AliThemes).</span>
+        <a href="#home" class="fw-semibold" style="color:var(--inexa-accent-text);">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <i data-lucide="arrow-up" style="width:19px;height:19px;"></i>
+  </button>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="inexa-modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="inexa-modal-box">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+        <div>
+          <span class="inexa-cat-pill" id="modalCategory">Category</span>
+          <h3 class="h3 mt-2 mb-1" id="modalTitle">Project Title</h3>
+          <div class="small" id="modalStatus"></div>
+        </div>
+        <button type="button" class="inexa-menu-toggle d-inline-flex" id="modalCloseBtn" aria-label="Close Project Details">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <p id="modalDescription" class="mb-3"></p>
+      <ul id="modalHighlights" class="mb-4 ps-3"></ul>
+      <div class="d-flex flex-wrap gap-2 mb-4" id="modalTech"></div>
+      <div class="d-flex flex-wrap gap-2" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="inexa-toast" id="inexaToast" role="status" aria-live="polite"></div>
+
+  <!-- CENTRAL PORTFOLIO DATA CONFIGURATION -->
+  <script src="js/portfolio-data.js"></script>
+
+  <!-- MAIN APPLICATION LOGIC -->
+  <script src="js/main.js"></script>
 </body>
 </html>

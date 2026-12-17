@@ -1,0 +1,948 @@
+/* ============================================================
+       INEXA V2.0.0 — EXACT VISUAL DESIGN SYSTEM (INDEX-3 LAYOUT)
+       Font: DM Sans | Primary: #8054ff | Secondary: #f0f4e9
+       Heading: #222222 | Body: #666666 | Dark BG: #1c1e19
+       ============================================================ */
+    :root {
+      --inexa-font: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --inexa-primary: #8054ff;
+      --inexa-primary-hover: #6c3ef0;
+      --inexa-primary-soft: rgba(128, 84, 255, 0.10);
+      --inexa-primary-border: rgba(128, 84, 255, 0.28);
+      --inexa-secondary: #f0f4e9;
+      --inexa-heading: #222222;
+      --inexa-body: #666666;
+      --inexa-bg: #ffffff;
+      --inexa-card: #ffffff;
+      --inexa-card-alt: #f0f4e9;
+      --inexa-border: rgba(34, 34, 34, 0.10);
+      --inexa-border-strong: rgba(34, 34, 34, 0.18);
+      --inexa-nav-bg: rgba(240, 244, 233, 0.90);
+      --inexa-watermark: rgba(34, 34, 34, 0.045);
+      --inexa-shadow: 0 16px 42px rgba(34, 34, 34, 0.06);
+      --inexa-shadow-hover: 0 22px 54px rgba(128, 84, 255, 0.14);
+      --inexa-accent-text: #8054ff;
+      --inexa-radius: 20px;
+      --inexa-radius-lg: 28px;
+      --inexa-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html[data-theme="dark"] {
+      --inexa-secondary: #1c1e19;
+      --inexa-bg: #161814;
+      --inexa-card: #22251f;
+      --inexa-card-alt: #1c1e19;
+      --inexa-heading: #f3f5ef;
+      --inexa-body: #b3b9ab;
+      --inexa-border: rgba(240, 244, 233, 0.11);
+      --inexa-border-strong: rgba(240, 244, 233, 0.20);
+      --inexa-nav-bg: rgba(28, 30, 25, 0.92);
+      --inexa-watermark: rgba(240, 244, 233, 0.045);
+      --inexa-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+      --inexa-shadow-hover: 0 22px 54px rgba(128, 84, 255, 0.22);
+      --inexa-accent-text: #a180ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--inexa-font);
+      background-color: var(--inexa-bg);
+      color: var(--inexa-body);
+      line-height: 1.68;
+      overflow-x: hidden;
+      transition: var(--inexa-transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--inexa-font);
+      color: var(--inexa-heading);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--inexa-primary);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       HEADER / NAVIGATION (INEXA V2.0.0)
+       ============================================================ */
+    .inexa-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--inexa-nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--inexa-border);
+      transition: var(--inexa-transition);
+    }
+
+    .inexa-nav-wrap {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .inexa-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--inexa-heading);
+      letter-spacing: -0.03em;
+    }
+
+    .inexa-nav-list {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .inexa-nav-link {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--inexa-body);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .inexa-nav-link:hover,
+    .inexa-nav-link.active {
+      color: var(--inexa-heading);
+    }
+
+    .inexa-nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--inexa-primary);
+      border-radius: 2px;
+    }
+
+    .inexa-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Inexa Theme Switch */
+    .inexa-theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border-strong);
+      transition: var(--inexa-transition);
+    }
+
+    .inexa-theme-btn {
+      width: 34px;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--inexa-body);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .inexa-theme-btn.active {
+      background: var(--inexa-primary);
+      color: #ffffff;
+    }
+
+    .inexa-theme-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Buttons (Inexa Rounded Pill Style) */
+    .btn-inexa-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--inexa-primary);
+      color: #ffffff;
+      border: 1px solid var(--inexa-primary);
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-inexa-primary:hover {
+      background: var(--inexa-primary-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(128, 84, 255, 0.28);
+    }
+
+    .btn-inexa-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--inexa-card);
+      color: var(--inexa-heading);
+      border: 1px solid var(--inexa-border-strong);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-inexa-outline:hover {
+      border-color: var(--inexa-primary);
+      color: var(--inexa-accent-text);
+      transform: translateY(-2px);
+    }
+
+    .btn-inexa-sm {
+      padding: 8px 18px;
+      font-size: 0.85rem;
+    }
+
+    .inexa-menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--inexa-border-strong);
+      background: var(--inexa-card);
+      color: var(--inexa-heading);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .inexa-mobile-menu {
+      display: none;
+      background: var(--inexa-card);
+      border-top: 1px solid var(--inexa-border);
+      padding: 16px 0 24px;
+    }
+
+    .inexa-mobile-menu.open {
+      display: block;
+    }
+
+    .inexa-mobile-link {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--inexa-heading);
+      font-weight: 500;
+    }
+
+    .inexa-mobile-link:hover {
+      background: var(--inexa-secondary);
+      color: var(--inexa-accent-text);
+    }
+
+    /* ============================================================
+       SECTION 1: INEXA INDEX-3 HERO (#f0f4e9 / #1c1e19)
+       ============================================================ */
+    .inexa-hero {
+      background: var(--inexa-secondary);
+      padding: 72px 0 84px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--inexa-border);
+      transition: var(--inexa-transition);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border-strong);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--inexa-heading);
+      margin-bottom: 22px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--inexa-primary);
+    }
+
+    .hero-identity {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--inexa-accent-text);
+      margin-bottom: 10px;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--inexa-heading);
+      margin-bottom: 20px;
+    }
+
+    .hero-headline span {
+      color: var(--inexa-accent-text);
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--inexa-body);
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--inexa-body);
+      margin-bottom: 30px;
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .hero-meta-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--inexa-accent-text);
+    }
+
+    .hero-portrait-card {
+      position: relative;
+      max-width: 400px;
+      margin-left: auto;
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border-strong);
+      border-radius: var(--inexa-radius-lg);
+      padding: 12px;
+      box-shadow: var(--inexa-shadow);
+      transition: var(--inexa-transition);
+    }
+
+    .hero-portrait-inner {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--inexa-secondary);
+    }
+
+    .hero-portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-portrait-badge {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--inexa-secondary);
+      border: 1px solid var(--inexa-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-portrait-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--inexa-heading);
+      line-height: 1.2;
+    }
+
+    .hero-portrait-sub {
+      font-size: 0.78rem;
+      color: var(--inexa-body);
+    }
+
+    .hero-portrait-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--inexa-primary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       INEXA MARQUEE TICKER (INDEX-3 SIGNATURE BAND)
+       ============================================================ */
+    .inexa-marquee {
+      background: var(--inexa-heading);
+      color: var(--inexa-bg);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .inexa-marquee {
+      background: #121410;
+      color: #f0f4e9;
+      border-bottom: 1px solid var(--inexa-border);
+    }
+
+    .inexa-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 40px;
+      animation: inexaScroll 30s linear infinite;
+    }
+
+    .inexa-marquee:hover .inexa-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes inexaScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .inexa-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .inexa-marquee-dot {
+      color: var(--inexa-primary);
+      font-size: 1.1rem;
+    }
+
+    /* ============================================================
+       SHARED SECTION STYLING + INEXA WATERMARK HEADINGS
+       ============================================================ */
+    .inexa-section {
+      padding: 88px 0;
+      position: relative;
+    }
+
+    .inexa-section-alt {
+      background: var(--inexa-secondary);
+      border-top: 1px solid var(--inexa-border);
+      border-bottom: 1px solid var(--inexa-border);
+      transition: var(--inexa-transition);
+    }
+
+    .section-head-wrap {
+      position: relative;
+      margin-bottom: 44px;
+    }
+
+    .section-watermark {
+      position: absolute;
+      top: -32px;
+      left: -2px;
+      font-size: clamp(2.8rem, 7.5vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--inexa-watermark);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--inexa-accent-text);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.14;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0;
+    }
+
+    .section-title span {
+      color: var(--inexa-accent-text);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       CARDS & COMPONENTS
+       ============================================================ */
+    .inexa-card {
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border);
+      border-radius: var(--inexa-radius);
+      padding: 28px;
+      box-shadow: var(--inexa-shadow);
+      height: 100%;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, var(--inexa-transition);
+    }
+
+    .inexa-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--inexa-primary-border);
+      box-shadow: var(--inexa-shadow-hover);
+    }
+
+    .inexa-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--inexa-primary-soft);
+      color: var(--inexa-accent-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .inexa-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--inexa-watermark);
+      line-height: 1;
+    }
+
+    .inexa-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: var(--inexa-secondary);
+      border: 1px solid var(--inexa-border);
+      color: var(--inexa-heading);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .inexa-cat-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--inexa-accent-text);
+      background: var(--inexa-primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Filter Pills */
+    .inexa-filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--inexa-border-strong);
+      background: var(--inexa-card);
+      color: var(--inexa-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .inexa-filter-btn:hover {
+      border-color: var(--inexa-primary);
+      color: var(--inexa-accent-text);
+    }
+
+    .inexa-filter-btn.active {
+      background: var(--inexa-primary);
+      color: #ffffff;
+      border-color: var(--inexa-primary);
+    }
+
+    /* Project Card Visual Header */
+    .project-visual-header {
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: var(--inexa-secondary);
+      border: 1px solid var(--inexa-border);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border-strong);
+      color: var(--inexa-heading);
+      white-space: nowrap;
+    }
+
+    /* Resume Timeline (Inexa Index-3 Style) */
+    .inexa-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .inexa-timeline-item {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--inexa-border-strong);
+    }
+
+    .inexa-timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--inexa-primary);
+    }
+
+    .timeline-period {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--inexa-accent-text);
+      background: var(--inexa-primary-soft);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* GitHub Repo Card */
+    .gh-repo-card {
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border);
+      border-radius: 16px;
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gh-repo-card:hover {
+      border-color: var(--inexa-primary);
+      transform: translateY(-3px);
+    }
+
+    /* Contact Form */
+    .inexa-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--inexa-border-strong);
+      background: var(--inexa-bg);
+      color: var(--inexa-heading);
+      font-family: var(--inexa-font);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background-color 0.3s ease;
+    }
+
+    .inexa-input:focus {
+      border-color: var(--inexa-primary);
+      outline: none;
+    }
+
+    .inexa-input.is-invalid {
+      border-color: #dc3545;
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: #dc3545;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .form-notice {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--inexa-secondary);
+      border: 1px solid var(--inexa-primary-border);
+      font-size: 0.9rem;
+      color: var(--inexa-heading);
+    }
+
+    .form-notice.show {
+      display: block;
+    }
+
+    /* Inexa Footer */
+    .inexa-footer {
+      background: var(--inexa-secondary);
+      border-top: 1px solid var(--inexa-border);
+      padding: 64px 0 36px;
+      transition: var(--inexa-transition);
+    }
+
+    .footer-big-email {
+      display: inline-block;
+      font-size: clamp(1.35rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      color: var(--inexa-heading);
+      letter-spacing: -0.03em;
+      transition: color 0.2s ease;
+    }
+
+    .footer-big-email:hover {
+      color: var(--inexa-accent-text);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--inexa-primary);
+      color: #ffffff;
+      border: none;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(128, 84, 255, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+      cursor: pointer;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Modal */
+    .inexa-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(22, 24, 20, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .inexa-modal-backdrop.open {
+      display: flex;
+    }
+
+    .inexa-modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--inexa-card);
+      border: 1px solid var(--inexa-border-strong);
+      border-radius: var(--inexa-radius-lg);
+      padding: 32px;
+      box-shadow: var(--inexa-shadow-hover);
+    }
+
+    /* Toast */
+    .inexa-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      z-index: 1300;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--inexa-heading);
+      color: var(--inexa-bg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .inexa-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .inexa-marquee-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+
+    /* Guaranteed Bootstrap-5-compatible responsive layout & utilities */
+    .container { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+    .row { display: flex; flex-wrap: wrap; margin-left: -12px; margin-right: -12px; }
+    .row > [class*="col-"] { width: 100%; padding-left: 12px; padding-right: 12px; box-sizing: border-box; }
+    .g-3 { row-gap: 1rem; }
+    .g-4 { row-gap: 1.5rem; }
+    .g-lg-5 { row-gap: 2rem; }
+    .align-items-center { align-items: center; }
+    .align-items-start { align-items: flex-start; }
+    .align-items-end { align-items: flex-end; }
+    .align-items-stretch { align-items: stretch; }
+    .justify-content-between { justify-content: space-between; }
+    .justify-content-center { justify-content: center; }
+    .d-flex { display: flex; }
+    .d-inline-flex { display: inline-flex; }
+    .flex-column { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 1rem; }
+    .gap-4 { gap: 1.5rem; }
+    .w-100 { width: 100%; }
+    .text-center { text-align: center; }
+    .text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-break { word-break: break-word; }
+    .fw-semibold { font-weight: 600; }
+    .fw-bold { font-weight: 700; }
+    .small { font-size: 0.875rem; }
+    .fs-5 { font-size: 1.25rem; }
+    .h3 { font-size: 1.55rem; }
+    .h4 { font-size: 1.3rem; }
+    .h5 { font-size: 1.12rem; }
+    .h6 { font-size: 1rem; }
+    .mb-0 { margin-bottom: 0; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 1rem; }
+    .mb-4 { margin-bottom: 1.5rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .p-3 { padding: 1rem; }
+    .px-3 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-4 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 1rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 1rem; }
+    .pt-4 { padding-top: 1.5rem; }
+    .ps-3 { padding-left: 1.25rem; }
+    .rounded-3 { border-radius: 12px; }
+    .border-top { border-top: 1px solid var(--inexa-border); }
+    .border-bottom { border-bottom: 1px solid var(--inexa-border); }
+    .form-label { display: inline-block; margin-bottom: 0.45rem; font-size: 0.88rem; }
+    @media (min-width: 768px) {
+      .row > .col-md-5 { flex: 0 0 auto; width: 41.6667%; }
+      .row > .col-md-6 { flex: 0 0 auto; width: 50%; }
+      .row > .col-md-7 { flex: 0 0 auto; width: 58.3333%; }
+      .justify-content-md-end { justify-content: flex-end; }
+    }
+    @media (min-width: 992px) {
+      .row > .col-lg-3 { flex: 0 0 auto; width: 25%; }
+      .row > .col-lg-4 { flex: 0 0 auto; width: 33.3333%; }
+      .row > .col-lg-5 { flex: 0 0 auto; width: 41.6667%; }
+      .row > .col-lg-6 { flex: 0 0 auto; width: 50%; }
+      .row > .col-lg-7 { flex: 0 0 auto; width: 58.3333%; }
+      .row > .col-lg-8 { flex: 0 0 auto; width: 66.6667%; }
+      .justify-content-lg-end { justify-content: flex-end; }
+    }
+
+    @media (max-width: 991px) {
+      .inexa-nav-list,
+      .inexa-desktop-cta {
+        display: none;
+      }
+
+      .inexa-menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-portrait-card {
+        margin: 28px auto 0;
+      }
+
+      .inexa-hero {
+        padding: 48px 0 60px;
+      }
+
+      .inexa-section {
+        padding: 64px 0;
+      }
+    }
