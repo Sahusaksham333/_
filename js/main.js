@@ -67,8 +67,8 @@
           ? cfg.expertise
           : cfg.expertise.filter((e) => e.id === filterId);
 
-        expertiseGrid.innerHTML = items.map((cat) => `
-          <div class="${items.length === 1 ? 'col-12' : 'col-md-6'}">
+        expertiseGrid.innerHTML = items.map((cat, idx) => `
+          <div class="${items.length === 1 ? 'col-12' : 'col-md-6'} stagger-item" style="--stagger-delay:${idx * 75}ms;">
             <article class="inexa-card">
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="inexa-icon-box"><i data-lucide="${cat.icon}" style="width:22px;height:22px;"></i></div>
@@ -82,6 +82,7 @@
           </div>
         `).join('');
         refreshIcons();
+        observeAnimatedNodes();
       }
 
       expertiseFilterBar.addEventListener('click', (e) => {
@@ -102,7 +103,7 @@
           ? cfg.projects
           : cfg.projects.filter((p) => p.filterTags.includes(filterKey));
 
-        projectsGrid.innerHTML = list.map((p) => {
+        projectsGrid.innerHTML = list.map((p, idx) => {
           const liveBtn = p.liveUrl
             ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-inexa-primary btn-inexa-sm">Live Demo &nearr;</a>`
             : '';
@@ -110,7 +111,7 @@
             ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-inexa-outline btn-inexa-sm">GitHub</a>`
             : '';
           return `
-            <div class="col-lg-6">
+            <div class="col-lg-6 stagger-item" style="--stagger-delay:${idx * 85}ms;">
               <article class="inexa-card d-flex flex-column justify-content-between">
                 <div>
                   <div class="project-visual-header">
@@ -132,6 +133,7 @@
             </div>
           `;
         }).join('');
+        observeAnimatedNodes();
       }
 
       projectFilterBar.addEventListener('click', (e) => {
@@ -187,8 +189,8 @@
         </div>
       `).join('');
 
-      document.getElementById('interestsGrid').innerHTML = cfg.interests.map((item) => `
-        <div class="col-md-6 col-lg-3">
+      document.getElementById('interestsGrid').innerHTML = cfg.interests.map((item, idx) => `
+        <div class="col-md-6 col-lg-3 stagger-item" style="--stagger-delay:${idx * 60}ms;">
           <article class="inexa-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div class="inexa-icon-box"><i data-lucide="${item.icon}" style="width:20px;height:20px;"></i></div>
@@ -355,33 +357,94 @@
       const desktopNavLinks = Array.from(document.querySelectorAll('#desktopNavList .inexa-nav-link'));
       const navSections = desktopNavLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      const watermarks = Array.from(document.querySelectorAll('.section-watermark'));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       window.addEventListener('scroll', () => {
         const y = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgressBar && maxScroll > 0) {
+          scrollProgressBar.style.width = Math.min(100, (y / maxScroll) * 100) + '%';
+        }
         backToTopBtn.classList.toggle('visible', y > 380);
         let activeId = 'home';
         for (const sec of navSections) {
           if (sec.offsetTop <= y + 140) activeId = sec.id;
         }
         desktopNavLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+
+        if (!prefersReducedMotion) {
+          watermarks.forEach((wm) => {
+            const rect = wm.parentElement.getBoundingClientRect();
+            const shift = Math.max(-28, Math.min(28, (rect.top - window.innerHeight * 0.5) * 0.06));
+            wm.style.transform = `translate3d(${shift}px, 0, 0)`;
+          });
+        }
       }, { passive: true });
 
       backToTopBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      if ('IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
-      } else {
-        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in-view'));
+      let revealObserver = null;
+      function observeAnimatedNodes() {
+        const targets = document.querySelectorAll('.reveal:not(.in-view), .stagger-item:not(.in-view)');
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+        if (!revealObserver) {
+          revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.10 });
+        }
+        targets.forEach((el) => revealObserver.observe(el));
       }
+
+      /* Interactive 3D Micro-Tilt, Spotlight & Magnetic Buttons (Desktop Only) */
+      (function initMicroInteractions() {
+        const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (isCoarse || prefersReducedMotion) return;
+
+        document.addEventListener('mousemove', (e) => {
+          const card = e.target && e.target.closest('.inexa-card');
+          if (card) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            const rx = ((y / rect.height) - 0.5) * -4;
+            const ry = ((x / rect.width) - 0.5) * 4;
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseout', (e) => {
+          const card = e.target && e.target.closest('.inexa-card');
+          if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+            card.style.transform = '';
+          }
+        });
+
+        document.querySelectorAll('.btn-inexa-primary, .btn-inexa-outline').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      })();
 
       /* 9. Inexa Animated Trailing Cursor Circle (Desktop Only) */
       (function initCustomCursor() {
@@ -442,6 +505,7 @@
       /* Initial Render */
       renderExpertise('all');
       renderProjects('all');
+      observeAnimatedNodes();
       loadGitHubActivity();
       refreshIcons();
     })();
