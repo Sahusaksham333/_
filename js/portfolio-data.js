@@ -5,7 +5,8 @@ window.PORTFOLIO_CONFIG = {
         githubUsername: 'Sahusaksham333',
         githubUrl: 'https://github.com/Sahusaksham333',
         websiteUrl: 'https://riseahead333.in',
-        linkedinUrl: 'https://linkedin.com/in/sakshamsahu333'
+        linkedinUrl: 'https://linkedin.com/in/sakshamsahu333',
+        resumeUrl: 'https://drive.google.com/drive/folders/1nkpAx5j-llVEqMAoWWoDHjwC5_ZSQfsW?usp=sharing'
       },
       expertise: [
         {
